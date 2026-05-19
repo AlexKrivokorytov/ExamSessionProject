@@ -1,4 +1,4 @@
-package com.student.management.annotations;
+package annotations;
 
 import java.lang.annotation.*;
 

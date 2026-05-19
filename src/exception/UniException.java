@@ -1,4 +1,4 @@
-package com.student.management.exception;
+package exception;
 
 /**
  * Базове виключення для бізнес-логіки програми.

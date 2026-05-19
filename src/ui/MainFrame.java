@@ -1,7 +1,7 @@
-package com.student.management.ui;
+package ui;
 
-import com.student.management.model.*;
-import com.student.management.service.UniversityService;
+import model.*;
+import service.UniversityService;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;

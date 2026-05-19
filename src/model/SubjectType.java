@@ -1,4 +1,4 @@
-package com.student.management.model;
+package model;
 
 /**
  * Перелік типів контролю знань.

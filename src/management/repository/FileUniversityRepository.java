@@ -6,7 +6,6 @@ import java.util.*;
 
 /**
  * Реалізація репозиторію для зберігання даних у бінарному файлі.
- * Модуль 6: Робота з бібліотеками Java та властивостями (Properties).
  */
 public class FileUniversityRepository implements UniversityRepository {
     private final String dbFile;

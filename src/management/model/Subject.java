@@ -6,7 +6,6 @@ import java.time.LocalDate;
 
 /**
  * Клас, що описує навчальну дисципліну.
- * Модуль 4: Реалізація ООП.
  */
 @Metadata(description = "Навчальна дисципліна")
 public class Subject implements Serializable {

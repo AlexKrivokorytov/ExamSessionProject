@@ -9,14 +9,13 @@ import java.util.stream.Collectors;
 
 /**
  * Сервісний шар для управління даними університету.
- * Реалізує логіку Modules 8 (Багатопотоковість, Виключення) та 10 (Події).
  */
 public class UniversityService {
     private final UniversityRepository repo;
     public final List<AcademicGroup> groups;
     private final List<Runnable> listeners = new ArrayList<>();
     
-    // Модуль 8: Планувальник для багатопотокового автозбереження
+    // Планувальник для багатопотокового автозбереження
     private final ScheduledExecutorService scheduler = Executors.newSingleThreadScheduledExecutor();
 
     public UniversityService(UniversityRepository repo) {
@@ -32,7 +31,7 @@ public class UniversityService {
     }
 
     /**
-     * Реєстрація слухача подій (Module 10: Observer Pattern).
+     * Реєстрація слухача подій (Observer Pattern).
      */
     public void addListener(Runnable listener) {
         listeners.add(listener);
@@ -47,7 +46,7 @@ public class UniversityService {
 
     /**
      * Додавання нової групи.
-     * Модуль 8: Демонстрація використання власних виключень.
+     * Демонстрація використання власних виключень.
      */
     public void addGroup(String name) {
         if (name == null || name.trim().isEmpty()) {

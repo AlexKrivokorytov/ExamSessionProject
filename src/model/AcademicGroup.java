@@ -1,6 +1,6 @@
-package com.student.management.model;
+package model;
 
-import com.student.management.annotations.Metadata;
+import annotations.Metadata;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;

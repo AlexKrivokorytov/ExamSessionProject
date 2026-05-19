@@ -5,7 +5,6 @@ import java.util.List;
 
 /**
  * Інтерфейс репозиторію для доступу до даних університету.
- * Модуль 5: Інтерфейси.
  */
 public interface UniversityRepository {
     /**

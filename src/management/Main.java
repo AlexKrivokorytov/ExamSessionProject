@@ -1,8 +1,8 @@
-package com.student.management;
+package management;
 
-import com.student.management.repository.FileUniversityRepository;
-import com.student.management.service.UniversityService;
-import com.student.management.ui.MainFrame;
+import repository.FileUniversityRepository;
+import service.UniversityService;
+import ui.MainFrame;
 import javax.swing.SwingUtilities;
 
 /**
