@@ -7,15 +7,14 @@ import java.util.List;
 
 /**
  * Модель студента.
- * Містить список оцінок та логіку перевірки заборгованостей.
  */
-@Metadata(description = "Студент університету")
+@Metadata(description = "Student")
 public class Student implements Serializable {
     private static final long serialVersionUID = 1L;
 
     public final String id; // Номер заліковки
     public final String fullName; // ПІБ
-    public final List<Grade> grades = new ArrayList<>(); // Список оцінок
+    public final List<Grade> grades = new ArrayList<>(); // Оцінки
 
     public Student(String id, String fullName) {
         this.id = id;
@@ -23,7 +22,7 @@ public class Student implements Serializable {
     }
 
     /**
-     * Перевіряє, чи має студент хоча б одну незадовільну оцінку.
+     * Перевірка наявності заборгованостей.
      */
     public boolean hasDebts() {
         return grades.stream().anyMatch(Grade::isDebt);

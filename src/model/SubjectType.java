@@ -1,7 +1,7 @@
 package model;
 
 /**
- * Перелік типів контролю знань.
+ * Тип контролю.
  */
 public enum SubjectType {
     EXAM,   // Іспит

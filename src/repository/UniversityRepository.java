@@ -4,17 +4,16 @@ import model.AcademicGroup;
 import java.util.List;
 
 /**
- * Інтерфейс репозиторію для доступу до даних університету.
- * Модуль 5: Інтерфейси.
+ * Інтерфейс репозиторію.
  */
 public interface UniversityRepository {
     /**
-     * Зберігає список груп у постійне сховище.
+     * Зберегти дані.
      */
     void save(List<AcademicGroup> groups);
 
     /**
-     * Завантажує список груп зі сховища.
+     * Завантажити дані.
      */
     List<AcademicGroup> load();
 }

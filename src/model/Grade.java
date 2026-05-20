@@ -4,14 +4,14 @@ import annotations.Metadata;
 import java.io.Serializable;
 
 /**
- * Клас, що представляє оцінку студента за конкретну дисципліну.
+ * Модель оцінки.
  */
-@Metadata(description = "Оцінка")
+@Metadata(description = "Grade")
 public class Grade implements Serializable {
     private static final long serialVersionUID = 1L;
 
     public final Subject subject; // Дисципліна
-    public final int score; // Бал (0-100)
+    public final int score; // Бал
 
     public Grade(Subject subject, int score) {
         this.subject = subject;
@@ -19,7 +19,7 @@ public class Grade implements Serializable {
     }
 
     /**
-     * Перевірка, чи є оцінка заборгованістю (нижче 60 балів).
+     * Перевірка на заборгованість (менше 60 балів).
      */
     public boolean isDebt() {
         return score < 60;

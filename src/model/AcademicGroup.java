@@ -7,15 +7,14 @@ import java.util.List;
 
 /**
  * Модель академічної групи.
- * Об'єднує студентів та список дисциплін.
  */
-@Metadata(description = "Академічна група")
+@Metadata(description = "Academic Group")
 public class AcademicGroup implements Serializable {
     private static final long serialVersionUID = 1L;
 
-    public final String name; // Назва групи (наприклад, 6.1214)
-    public final List<Student> students = new ArrayList<>(); // Студенти групи
-    public final List<Subject> subjects = new ArrayList<>(); // Дисципліни сесії
+    public final String name; // Назва
+    public final List<Student> students = new ArrayList<>(); // Студенти
+    public final List<Subject> subjects = new ArrayList<>(); // Дисципліни
 
     public AcademicGroup(String name) {
         this.name = name;

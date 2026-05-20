@@ -5,8 +5,7 @@ import java.io.*;
 import java.util.*;
 
 /**
- * Реалізація репозиторію для зберігання даних у бінарному файлі.
- * Модуль 6: Робота з бібліотеками Java та властивостями (Properties).
+ * Реалізація репозиторію з роботою через файл серіалізації.
  */
 public class FileUniversityRepository implements UniversityRepository {
     private final String dbFile;
@@ -16,12 +15,12 @@ public class FileUniversityRepository implements UniversityRepository {
         String defaultPath = "university_data.ser";
         String path;
         
-        // Читання налаштувань із зовнішнього файлу конфігурації
+        // Зчитування файлу конфігурації
         try (InputStream in = new FileInputStream("config.properties")) {
             props.load(in);
             path = props.getProperty("db.file", defaultPath);
         } catch (IOException e) {
-            path = defaultPath; // Резервний шлях, якщо конфіг не знайдено
+            path = defaultPath; // Дефолтний шлях
         }
         this.dbFile = path;
     }
@@ -31,7 +30,7 @@ public class FileUniversityRepository implements UniversityRepository {
         try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(dbFile))) {
             oos.writeObject(groups);
         } catch (IOException e) {
-            System.err.println("Помилка при збереженні: " + e.getMessage());
+            System.err.println("Error saving database: " + e.getMessage());
         }
     }
 
@@ -44,7 +43,7 @@ public class FileUniversityRepository implements UniversityRepository {
         try (ObjectInputStream is = new ObjectInputStream(new FileInputStream(dbFile))) {
             return (List<AcademicGroup>) is.readObject();
         } catch (Exception e) {
-            System.err.println("Помилка при завантаженні: " + e.getMessage());
+            System.err.println("Error loading database: " + e.getMessage());
             return new ArrayList<>();
         }
     }

@@ -4,21 +4,17 @@ import service.UniversityService;
 import ui.MainFrame;
 
 /**
- * Головний клас програми "Облік успішності студентів".
- * Ініціалізує шари репозиторію, сервісу та графічного інтерфейсу.
+ * Точка входу в програму.
  */
 public class Main {
     public static void main(String[] args) {
-        // 1. Ініціалізація репозиторію
         FileUniversityRepository repository = new FileUniversityRepository();
-        
-        // 2. Ініціалізація сервісного шару 
         UniversityService service = new UniversityService(repository);
         
-        // 3. Запуск фонового автозбереження
+        // Фонове автозбереження
         service.startAutosave();
 
-        // 4. Запуск GUI в потоці обробки подій Swing
+        // Запуск Swing UI
         SwingUtilities.invokeLater(() -> {
             MainFrame mainFrame = new MainFrame(service);
             mainFrame.setVisible(true);

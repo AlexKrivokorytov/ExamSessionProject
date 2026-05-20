@@ -9,7 +9,6 @@ import java.time.LocalDate;
 
 /**
  * Головне вікно програми.
- * Модуль 10: Обробка подій та графічний інтерфейс Swing.
  */
 public class MainFrame extends JFrame {
     private final UniversityService service;
@@ -21,28 +20,28 @@ public class MainFrame extends JFrame {
         this.service = service;
         setupFrame();
         
-        // Створення панелі інструментів
+        // Панель інструментів
         add(createToolBar(), BorderLayout.NORTH);
 
-        // Створення вкладок
+        // Вкладки
         JTabbedPane tabs = new JTabbedPane();
         
         // Таблиця студентів
         studentModel = new DefaultTableModel(new String[]{"Group", "ID", "Name", "Has Debt"}, 0);
         tabs.add("Students List", new JScrollPane(new JTable(studentModel)));
         
-        // Таблиця розкладу/предметів
+        // Таблиця дисциплін
         scheduleModel = new DefaultTableModel(new String[]{"Group", "Subject", "Date", "Type"}, 0);
         tabs.add("Session / Subjects", new JScrollPane(new JTable(scheduleModel)));
         
-        // Список боржників
+        // Боржники
         debtorArea = new JTextArea();
         debtorArea.setEditable(false);
         tabs.add("Academic Debtors", new JScrollPane(debtorArea));
         
         add(tabs, BorderLayout.CENTER);
 
-        // Підписка на події зміни даних (Observer Pattern)
+        // Підписка на оновлення даних (Observer Pattern)
         service.addListener(this::refreshData);
         
         refreshData();
@@ -84,7 +83,7 @@ public class MainFrame extends JFrame {
         return toolBar;
     }
 
-    // Обробники кнопок
+    // Обробники подій
     private void onAddGroup() {
         String name = JOptionPane.showInputDialog(this, "Enter group name:");
         if (name != null) {
@@ -100,10 +99,13 @@ public class MainFrame extends JFrame {
         AcademicGroup group = selectGroup();
         if (group != null) {
             String id = JOptionPane.showInputDialog(this, "Student ID:");
+            if (id == null) return;
             String name = JOptionPane.showInputDialog(this, "Full Name:");
-            if (id != null && name != null) {
-                group.students.add(new Student(id, name));
-                service.save();
+            if (name == null) return;
+            try {
+                service.addStudent(group, id, name);
+            } catch (Exception ex) {
+                JOptionPane.showMessageDialog(this, ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
             }
         }
     }
@@ -112,11 +114,14 @@ public class MainFrame extends JFrame {
         AcademicGroup group = selectGroup();
         if (group != null) {
             String name = JOptionPane.showInputDialog(this, "Subject name:");
+            if (name == null) return;
             SubjectType type = (SubjectType) JOptionPane.showInputDialog(this, "Control type:", "Select", 
                                 JOptionPane.QUESTION_MESSAGE, null, SubjectType.values(), SubjectType.EXAM);
-            if (name != null && type != null) {
-                group.subjects.add(new Subject(name, LocalDate.now(), type));
-                service.save();
+            if (type == null) return;
+            try {
+                service.addSubject(group, name, type);
+            } catch (Exception ex) {
+                JOptionPane.showMessageDialog(this, ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
             }
         }
     }
@@ -126,13 +131,16 @@ public class MainFrame extends JFrame {
         if (group != null && !group.students.isEmpty() && !group.subjects.isEmpty()) {
             Student student = (Student) JOptionPane.showInputDialog(this, "Select student:", "Grade", 
                                 JOptionPane.QUESTION_MESSAGE, null, group.students.toArray(), null);
+            if (student == null) return;
             Subject subject = (Subject) JOptionPane.showInputDialog(this, "Select subject:", "Grade", 
                                 JOptionPane.QUESTION_MESSAGE, null, group.subjects.toArray(), null);
+            if (subject == null) return;
             String scoreStr = JOptionPane.showInputDialog(this, "Enter score (0-100):");
-            
-            if (student != null && subject != null && scoreStr != null) {
-                student.grades.add(new Grade(subject, Integer.parseInt(scoreStr)));
-                service.save();
+            if (scoreStr == null) return;
+            try {
+                service.addGrade(student, subject, scoreStr);
+            } catch (Exception ex) {
+                JOptionPane.showMessageDialog(this, ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
             }
         }
     }
@@ -147,7 +155,7 @@ public class MainFrame extends JFrame {
     }
 
     /**
-     * Метод оновлення всіх компонентів інтерфейсу при зміні даних.
+     * Оновлення даних в інтерфейсі.
      */
     private void refreshData() {
         studentModel.setRowCount(0);
@@ -155,15 +163,12 @@ public class MainFrame extends JFrame {
         StringBuilder debtors = new StringBuilder("=== ACADEMIC DEBTORS LIST ===\n\n");
 
         for (AcademicGroup group : service.groups) {
-            // Заповнення таблиці студентів
             for (Student s : group.students) {
                 studentModel.addRow(new Object[]{group.name, s.id, s.fullName, s.hasDebts() ? "YES" : "NO"});
             }
-            // Заповнення таблиці предметів
             for (Subject sub : group.subjects) {
                 scheduleModel.addRow(new Object[]{group.name, sub.name, sub.date, sub.type});
             }
-            // Формування списку боржників
             service.getDebtors(group).forEach(d -> 
                 debtors.append(String.format("[%s] %s (ID: %s)\n", group.name, d.fullName, d.id)));
         }

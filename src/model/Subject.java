@@ -5,16 +5,15 @@ import java.io.Serializable;
 import java.time.LocalDate;
 
 /**
- * Клас, що описує навчальну дисципліну.
- * Модуль 4: Реалізація ООП.
+ * Модель навчальної дисципліни.
  */
-@Metadata(description = "Навчальна дисципліна")
+@Metadata(description = "Subject")
 public class Subject implements Serializable {
     private static final long serialVersionUID = 1L;
 
-    public final String name; // Назва дисципліни
-    public final LocalDate date; // Дата контролю
-    public final SubjectType type; // Тип (Іспит/Залік)
+    public final String name; // Назва
+    public final LocalDate date; // Дата
+    public final SubjectType type; // Тип контролю
 
     public Subject(String name, LocalDate date, SubjectType type) {
         this.name = name;
